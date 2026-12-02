@@ -242,7 +242,8 @@ public final class RyujinxController: ObservableObject {
         
         loadConfig()
         
-        if !hasIncreasedMemoryLimitEntitlement {
+        // 设置页在 iOS app on Mac 上把这项标成不需要。签名里没有该权限时，Mac 仍应继续启动。
+        if !ProcessInfo.processInfo.isiOSAppOnMac && !hasIncreasedMemoryLimitEntitlement {
             isRunning = .started(game: game, state: .entitlement)
             lastGameLaunched = nil
             return
