@@ -41,6 +41,11 @@ let CS_DEBUGGED = 0x10000000
 func csops(pid: Int32, ops: Int32, useraddr: UnsafeMutableRawPointer?, usersize: Int32) -> Int32
 
 func jitEnabled() -> Bool {
+    // iOS 19 及以后要调试器加上双映射。Mac 上的这份应用走普通可执行内存，核心也把 DUAL_MAPPED_JIT 设成 0。
+    if ProcessInfo.processInfo.isiOSAppOnMac {
+        return allocateTest()
+    }
+
     if checkAppEntitlement("dynamic-codesigning") {
         return allocateTest()
     }
